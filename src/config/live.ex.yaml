@@ -1,0 +1,38 @@
+# Live trading configuration (example values).
+# Note: fallback defaults are shown inline as `default: ...`.
+
+# Exchange: "binance" | "bybit"
+exchange: "binance" # default: "binance"
+
+# Data feed settings
+data:
+  folder: "res/logs/data" # required path for candle CSV files
+  currencies: # required list of symbols
+    - "BTCUSDT"
+    - "BNBUSDT"
+  candles_limit: 2000 # required for fetch requests
+
+# Output settings
+output:
+  folder: "res/logs/output" # required output directory
+  log_file: "res/logs/sent_orders.json" # required sent-orders state file
+
+# Runtime scheduling
+timeframe:
+  value: ["5m", "15m"] # required in single-TF mode; ignored when strategy signal/entry TF is set
+  fetch_interval: 60 # default: 60 (seconds)
+  wait_for_close: false # default: false
+  close_delay: 3 # default: 3 (seconds after candle close)
+
+# Dashboard settings
+dashboard:
+  refresh_rate: 2 # required, UI updates per second
+  max_logs: 10 # required, max log rows shown in dashboard
+
+# Runtime behavior
+runtime:
+  reset_state_on_start: false # default: false
+
+# Strategy settings are loaded from: src/config/strategy.yaml
+# - signal_timeframe (supports list)
+# - entry_timeframe
